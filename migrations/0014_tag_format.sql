@@ -1,0 +1,1 @@
+ALTER TABLE tags ADD COLUMN IF NOT EXISTS format_config JSONB;

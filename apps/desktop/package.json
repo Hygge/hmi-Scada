@@ -1,0 +1,17 @@
+{
+  "name": "@scada/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "pnpm dev:studio",
+    "build": "pnpm build:studio && pnpm build:runtime",
+    "dev:studio": "pnpm -w build:opcua && tauri dev",
+    "build:studio": "pnpm -w build:opcua && tauri build",
+    "dev:runtime": "pnpm -w build:opcua && cd src-tauri/runtime && tauri dev",
+    "build:runtime": "pnpm -w build:opcua && cd src-tauri/runtime && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0"
+  }
+}

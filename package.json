@@ -1,0 +1,22 @@
+{
+  "name": "scada-monorepo",
+  "private": true,
+  "scripts": {
+    "dev:web": "pnpm --filter @scada/web dev",
+    "build:web": "pnpm --filter @scada/web build",
+    "typecheck:web": "pnpm --filter @scada/web typecheck",
+    "dev:server": "cargo run -p scada-server",
+    "build:server": "cargo build -p scada-server --release",
+    "build:opcua": "powershell.exe -NoProfile -File deploy/windows/Build-OpcUa.ps1",
+    "build:service": "powershell.exe -NoProfile -File deploy/windows/Build-Server.ps1",
+    "dev:desktop": "pnpm --filter @scada/desktop dev",
+    "build:desktop": "pnpm --filter @scada/desktop build",
+    "check:desktop": "pnpm build:opcua && cargo check --workspace --manifest-path apps/desktop/src-tauri/Cargo.toml",
+    "db:up": "docker compose -f deploy/docker-compose.yml up -d",
+    "db:down": "docker compose -f deploy/docker-compose.yml down",
+    "dev:studio": "pnpm --filter @scada/desktop dev:studio",
+    "dev:runtime": "pnpm --filter @scada/desktop dev:runtime",
+    "build:studio": "pnpm --filter @scada/desktop build:studio",
+    "build:runtime": "pnpm --filter @scada/desktop build:runtime"
+  }
+}

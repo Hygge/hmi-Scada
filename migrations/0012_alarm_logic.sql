@@ -1,0 +1,1 @@
+ALTER TABLE alarm_rules ADD COLUMN IF NOT EXISTS logic JSONB NOT NULL DEFAULT '{}'::jsonb;

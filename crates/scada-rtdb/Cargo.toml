@@ -1,0 +1,14 @@
+[package]
+name = "scada-rtdb"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+scada-core = { path = "../scada-core" }
+tokio.workspace = true
+dashmap.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true

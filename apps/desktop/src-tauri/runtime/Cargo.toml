@@ -1,0 +1,15 @@
+[package]
+name = "scada-runtime"
+version = "0.1.0"
+edition = "2024"
+description = "SCADA Runtime — Operator console"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+scada-shell = { path = "../shell" }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

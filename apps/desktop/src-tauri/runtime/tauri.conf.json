@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SCADA Runtime",
+  "version": "0.1.0",
+  "identifier": "com.scada.runtime",
+  "build": {
+    "beforeDevCommand": "pnpm --filter @scada/web dev --port 5174 --strictPort",
+    "devUrl": "http://localhost:5174",
+    "beforeBuildCommand": "pnpm --filter @scada/web build:runtime",
+    "frontendDist": "../../../web/dist-runtime"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "SCADA Runtime — 运行监控",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 800,
+        "minHeight": 560,
+        "resizable": true,
+        "fullscreen": false,
+        "url": "runtime.html"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "resources": {
+      "../../../../target/ua/scada-opcua.exe": "scada-opcua.exe",
+      "../../../../target/ua/OPC-LICENSE.txt": "OPC-LICENSE.txt"
+    },
+    "targets": "all",
+    "icon": [
+      "../icons/32x32.png",
+      "../icons/128x128.png",
+      "../icons/128x128@2x.png",
+      "../icons/icon.png",
+      "../icons/icon.ico"
+    ]
+  }
+}

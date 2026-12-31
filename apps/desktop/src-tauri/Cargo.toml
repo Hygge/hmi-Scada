@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = ["shell", "runtime"]
+
+[package]
+name = "scada-studio"
+version = "0.1.0"
+edition = "2024"
+description = "SCADA Studio — Engineering workstation"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+scada-shell = { path = "shell" }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

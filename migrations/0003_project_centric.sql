@@ -1,0 +1,18 @@
+-- 工程主导架构增强：工程分组、页面目录、多语言字典与工程级配置、设备/点表/报警归属工程
+ALTER TABLE projects
+    ADD COLUMN IF NOT EXISTS group_name TEXT NOT NULL DEFAULT '默认工程组',
+    ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'stopped',
+    ADD COLUMN IF NOT EXISTS settings JSONB NOT NULL DEFAULT '{}'::jsonb,
+    ADD COLUMN IF NOT EXISTS i18n JSONB NOT NULL DEFAULT '{}'::jsonb;
+
+ALTER TABLE screens
+    ADD COLUMN IF NOT EXISTS folder TEXT NOT NULL DEFAULT '主画面';
+
+ALTER TABLE devices
+    ADD COLUMN IF NOT EXISTS project_id UUID REFERENCES projects(id) ON DELETE CASCADE;
+
+ALTER TABLE tags
+    ADD COLUMN IF NOT EXISTS project_id UUID REFERENCES projects(id) ON DELETE CASCADE;
+
+ALTER TABLE alarm_rules
+    ADD COLUMN IF NOT EXISTS project_id UUID REFERENCES projects(id) ON DELETE CASCADE;

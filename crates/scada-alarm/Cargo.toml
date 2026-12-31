@@ -1,0 +1,13 @@
+[package]
+name = "scada-alarm"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+scada-core = { path = "../scada-core" }
+scada-rtdb = { path = "../scada-rtdb" }
+tokio.workspace = true
+dashmap.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+tracing.workspace = true

@@ -1,0 +1,19 @@
+[package]
+name = "scada-shell"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+sha2 = "0.10"
+tauri = "2"
+scada-server = { path = "../../../../crates/scada-server" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.44", features = ["full"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dotenvy = "0.15"
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_System_Services"] }

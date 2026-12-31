@@ -1,0 +1,1 @@
+ALTER TABLE tags ADD COLUMN IF NOT EXISTS numeric_config JSONB;
